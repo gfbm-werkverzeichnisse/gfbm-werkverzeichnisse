@@ -31,16 +31,13 @@ dazu: Sie wird aus dem gemeinsamen Code im Frontend-Repo mit den Daten dieses Re
    Danach Actions → „Daten prüfen und veröffentlichen“ → „Run workflow“. Die Seite
    erscheint unter `https://<owner>.github.io/<repo>/`. Dieser Prozess kann einige Minuten dauern.
 3. **Einrichten.** `https://<owner>.github.io/<repo>/#/admin` öffnen, mit einem GitHub-Token
-   anmelden (Anleitung auf der Seite), unter „Ausprobieren“ → „Aus dem Repo öffnen“. Dann
-   in den Schritten Vorlage, Bausteine und Felder Name, Komponist*in, Kürzel und die
-   gewünschten Felder wählen und speichern. Die Auswahl liegt danach als
-   `data/baukasten.json` im Repo und gilt für alle, die das Verzeichnis bearbeiten.
+   anmelden (Anleitung auf der Seite). Dann
+   in den Schritten Vorlage, Bausteine und Felder das Werkverzeichnis nach den eigenen Wünschen konfigurieren und anschließend "abschließen". Die Auswahl liegt danach als
+   `data/baukasten.json` im Repo und gilt für alle, die das Verzeichnis bearbeiten. Nach erfolgreichem Speichern öffnet sich die Bearbeitungsansicht.
 4. **Erfassen und veröffentlichen.** Werke, Quellen usw. in der Verwaltung anlegen,
    speichern (Zweig `redaktion/<login>`), veröffentlichen (Pull Request) und nach grüner
    Prüfung zusammenführen. Jeder Push auf `main` baut die Seite neu.
 
-Die Ordner `examples/` und `texDateien/` stammen aus der Vorlage und können im neuen Repo
-gelöscht werden.
 
 Die automatische Prüfung holt Schema und Skripte immer aktuell aus dieser Vorlage
 (`.github/workflows/pruefung.yml`), nicht aus der Kopie im jeweiligen Repo. Eine Änderung
@@ -48,23 +45,6 @@ am Datenmodell gilt damit sofort für alle Verzeichnisse. Neue optionale Felder 
 unkritisch. Wer ein Feld umbenennt, entfernt oder strenger fasst, muss zuerst die Daten
 aller Verzeichnisse anpassen, sonst wird deren Prüfung rot.
 
-Von Hand geht es auch ohne Verwaltung:
-
-```bash
-pip install -r scripts/requirements.txt
-```
-
-1. Name und Kürzel in `data/catalog.json` eintragen.
-2. Datensätze in die Dateien unter `data/` schreiben, am besten nach dem Muster in
-   `examples/beispiel/`.
-3. Prüfen:
-
-   ```bash
-   python scripts/validate.py data
-   ```
-
-   Das findet unbekannte Felder, Verweise ohne Ziel, doppelte IDs und Felder ohne
-   RDF-Abbildung.
 
 ## Export nach MeLODy
 
