@@ -26,12 +26,10 @@ Jedes Werkverzeichnis bekommt ein eigenes Daten-Repo. Die Website kommt nicht al
 dazu: Sie wird aus dem gemeinsamen Code im Frontend-Repo mit den Daten dieses Repos gebaut.
 
 1. **Repo anlegen.** Auf GitHub bei diesem Repo „Use this template“ → „Create a new
-   repository“, etwa `lebeau-werkverzeichnis`. Das ergibt ein eigenständiges Repo ohne
-   Verbindung zur Vorlage (kein Fork). Am besten in der Organisation, in der auch die
-   Redaktion Mitglied ist.
+   repository“, etwa `lebeau-werkverzeichnis`. Die Sichtbarkeitseinstellung muss auf "public" stehen.
 2. **Website einschalten.** Im neuen Repo Settings → Pages → Source: „GitHub Actions“.
    Danach Actions → „Daten prüfen und veröffentlichen“ → „Run workflow“. Die Seite
-   erscheint unter `https://<owner>.github.io/<repo>/`.
+   erscheint unter `https://<owner>.github.io/<repo>/`. Dieser Prozess kann einige Minuten dauern.
 3. **Einrichten.** `https://<owner>.github.io/<repo>/#/admin` öffnen, mit einem GitHub-Token
    anmelden (Anleitung auf der Seite), unter „Ausprobieren“ → „Aus dem Repo öffnen“. Dann
    in den Schritten Vorlage, Bausteine und Felder Name, Komponist*in, Kürzel und die
