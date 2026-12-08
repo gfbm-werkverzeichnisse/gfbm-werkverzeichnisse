@@ -40,8 +40,8 @@ dazu: Sie wird aus dem gemeinsamen Code im Frontend-Repo mit den Daten dieses Re
    in den Schritten Vorlage, Bausteine und Felder das Werkverzeichnis nach den eigenen Wünschen konfigurieren und anschließend "abschließen". Die Auswahl liegt danach als
    `data/baukasten.json` im Repo und gilt für alle, die das Verzeichnis bearbeiten. Nach erfolgreichem Speichern öffnet sich die Bearbeitungsansicht.
 5. **Erfassen und veröffentlichen.** Werke, Quellen usw. in der Verwaltung anlegen,
-   speichern (Zweig `redaktion/<login>`), veröffentlichen (Pull Request) und nach grüner
-   Prüfung zusammenführen. Jeder Push auf `main` baut die Seite neu.
+   speichern (Zweig `redaktion/<login>`) und veröffentlichen (Pull Request). Ist die
+   Prüfung grün, führt sie selbst zusammen und baut die Seite neu.
 
 
 Die automatische Prüfung holt Schema und Skripte immer aktuell aus dieser Vorlage

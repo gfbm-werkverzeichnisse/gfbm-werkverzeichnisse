@@ -1,10 +1,15 @@
 name: Daten prüfen und veröffentlichen
 
 # Prueft jeden Pull Request, bevor er nach main kommt: Schema, IDs, Verweise und
-# RDF mit validate.py, dazu den MeLODy-Export. Die Verwaltung der Website zeigt das
-# Ergebnis an und laesst erst nach gruener Pruefung zusammenfuehren. Schema und Skripte
+# RDF mit validate.py, dazu den MeLODy-Export. Schema und Skripte
 # kommen immer aktuell aus der Vorlage (pruefung.yml dort), die Kopien in diesem Repo
 # spielen fuer die Pruefung keine Rolle. Die Vorlage prueft sich selbst samt Beispielen.
+#
+# Ist die Pruefung eines Pull Requests aus der Verwaltung (Zweig redaktion/<login>) gruen,
+# fuehrt der Job "veroeffentlichen" ihn selbst zusammen, loescht den Zweig und startet
+# diesen Workflow auf main neu. Das ist noetig, weil ein Push mit dem Actions-Token keine
+# weiteren Workflows ausloest, ein workflow_dispatch aber schon. Keine Einstellung im Repo
+# noetig. Schlaegt die Pruefung fehl, bleibt der Pull Request offen.
 #
 # Nach jedem Push auf main wird danach die Website gebaut:
 # - In einem Projekt-Repo, das aus dieser Vorlage entstanden ist, baut der gemeinsame
@@ -32,6 +37,33 @@ jobs:
     with:
       folders: ${{ github.event.repository.is_template && 'data examples' || 'data' }}
       vorlage-ref: ${{ github.event.repository.is_template && github.sha || 'main' }}
+
+  veroeffentlichen:
+    needs: pruefen
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'redaktion/') &&
+      github.event.pull_request.base.ref == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - name: Zusammenführen und Website neu bauen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMMER: ${{ github.event.pull_request.number }}
+          STAND: ${{ github.event.pull_request.head.sha }}
+          ZWEIG: ${{ github.event.pull_request.head.ref }}
+          ZIEL: ${{ github.event.pull_request.base.ref }}
+        run: |
+          # Nur der geprüfte Stand: Wurde inzwischen weiter gespeichert, prüft der nächste Lauf.
+          gh pr merge "$NUMMER" --squash --match-head-commit "$STAND"
+          gh api -X DELETE "repos/$GH_REPO/git/refs/heads/$ZWEIG" || echo "Zweig $ZWEIG war schon gelöscht."
+          gh workflow run pruefen.yml --ref "$ZIEL"
 
   website:
     needs: pruefen
