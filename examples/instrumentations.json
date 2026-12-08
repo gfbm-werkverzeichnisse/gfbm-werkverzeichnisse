@@ -1,5 +1,5 @@
 {
-  "@context": "../../schema/context.jsonld",
+  "@context": "../schema/context.jsonld",
   "entries": [
     {
       "@id": "instrumentations:4-stimmen",

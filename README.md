@@ -6,7 +6,7 @@ Daten liegen aber als JSON-LD vor, damit eine Website sie direkt lesen kann. Sie
 entstand aus dem Lasso-Werkverzeichnis (Branch `lasso`).
 
 **Stand:** Prototyp. Die Website samt Verwaltung liegt in
-[gfbm-werkverzeichnisse-frontend](https://github.com/nikilachniki/gfbm-werkverzeichnisse-frontend) und wird für jedes Verzeichnis aus
+[gfbm-werkverzeichnisse-frontend](https://github.com/gfbm-werkverzeichnisse/gfbm-werkverzeichnisse-frontend) und wird für jedes Verzeichnis aus
 demselben Code gebaut.
 
 ## Aufbau
@@ -14,8 +14,7 @@ demselben Code gebaut.
 | Ordner | Inhalt |
 | --- | --- |
 | `data/` | Die Daten eines Verzeichnisses, hier leer |
-| `examples/beispiel/` | Erfundener Beispieldatensatz mit allen wichtigen Fällen |
-| `examples/lasso-1555-1/`, `examples/lasso-schwierig/` | Echte Auszüge für die [Härtetests](docs/haertetest-1555-1.md) |
+| `examples/` | Erfundener Beispieldatensatz mit allen wichtigen Fällen |
 | `schema/` | JSON-LD-Kontext und JSON-Schema |
 | `scripts/` | Prüfung und Export nach MeLODy |
 | `docs/` | [Datenmodell](docs/modell.md) und [Entscheidungen](docs/entscheidungen.md) |
@@ -30,7 +29,7 @@ dazu: Sie wird aus dem gemeinsamen Code im Frontend-Repo mit den Daten dieses Re
 2. **Website einschalten.** Im neuen Repo Settings → Pages → Source: „GitHub Actions“.
    Danach Actions → „Daten prüfen und veröffentlichen“ → „Run workflow“. Die Seite
    erscheint unter `https://<owner>.github.io/<repo>/`. Dieser Prozess kann einige Minuten dauern.
-3. **Einrichten.** `https://<owner>.github.io/<repo>/#/admin` öffnen, mit einem GitHub-Token
+3. **Einrichten.** `https://<owner>.github.io/<repo>/admin` öffnen, mit einem GitHub-Token
    anmelden (Anleitung auf der Seite). Dann
    in den Schritten Vorlage, Bausteine und Felder das Werkverzeichnis nach den eigenen Wünschen konfigurieren und anschließend "abschließen". Die Auswahl liegt danach als
    `data/baukasten.json` im Repo und gilt für alle, die das Verzeichnis bearbeiten. Nach erfolgreichem Speichern öffnet sich die Bearbeitungsansicht.

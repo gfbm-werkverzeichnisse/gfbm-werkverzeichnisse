@@ -3,7 +3,7 @@ Lizenzen in diesem Repository
 
 Daten
 -----
-Die Inhalte der Ordner raw/ und data/ sowie die Dateien in schema/ stehen unter
+Die Inhalte der Ordner data/, examples/, schema/ und docs/ stehen unter
 
     Creative Commons Namensnennung 4.0 International (CC BY 4.0)
 
@@ -16,16 +16,16 @@ und angeben, ob Änderungen vorgenommen wurden.
 
 Empfohlene Namensnennung:
 
-    Niklas Lachmann, lassoDBData. Datenbestand zum Werkverzeichnis
-    von Orlando di Lasso. https://github.com/nikilachniki/lassoDBData
+    Niklas Lachmann, gfbm-werkverzeichnisse. Vorlage für musikalische
+    Werkverzeichnisse. https://github.com/gfbm-werkverzeichnisse/gfbm-werkverzeichnisse
 
-Die zugrunde liegenden Katalogangaben folgen dem Lasso-Verzeichnis. Bei
-wissenschaftlicher Nachnutzung ist zusätzlich die Katalogquelle zu zitieren.
+Ein Werkverzeichnis, das aus dieser Vorlage entsteht, legt für seine eigenen
+Daten eine eigene Lizenz fest.
 
 
 Programmcode
 ------------
-Die Inhalte des Ordners scripts/ stehen unter der MIT-Lizenz.
+Die Inhalte der Ordner scripts/ und .github/ stehen unter der MIT-Lizenz.
 
 Copyright (c) 2026 Niklas Lachmann
 

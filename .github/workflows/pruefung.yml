@@ -27,7 +27,7 @@ jobs:
       - name: Vorlage auschecken
         uses: actions/checkout@v4
         with:
-          repository: nikilachniki/gfbm-werkverzeichnisse
+          repository: gfbm-werkverzeichnisse/gfbm-werkverzeichnisse
           ref: ${{ inputs.vorlage-ref }}
           path: vorlage
 

@@ -6,7 +6,7 @@ hervorgeht, stehen im Branch `lasso` in derselben Datei.
 ## 1. Vorlage statt Lasso-Sonderfall
 
 **Entscheidung.** `main` enthält nur ein allgemeines Modell, leere Datendateien, einen
-erfundenen Beispieldatensatz, die Lasso-Testauszüge und Werkzeuge. Lasso-Daten und
+erfundenen Beispieldatensatz und Werkzeuge. Lasso-Daten und
 Lasso-spezifische Felder (LV-Nummern, LV-Anhang, Excel-Import, TeX-Auszug) sind entfernt.
 
 **Begründung.** Das Lasso-Projekt soll Grundlage für weitere Werkverzeichnisse sein.

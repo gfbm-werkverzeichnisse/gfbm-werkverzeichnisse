@@ -1,5 +1,5 @@
 {
-  "@context": "../../schema/context.jsonld",
+  "@context": "../schema/context.jsonld",
   "entries": [
     {
       "@id": "items:hs-mb-1",

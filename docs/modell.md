@@ -21,7 +21,7 @@ Website direkt lesen kann.
 | `bibliography.json` | `Bibliography` | Literatur, Ausgaben und ihre Bände |
 
 Jede Datei hat die Form `{ "@context": …, "entries": [ … ] }`. Einen Einblick in
-alle Felder gibt `examples/beispiel/`, die Regeln stehen in
+alle Felder gibt `examples/`, die Regeln stehen in
 `schema/catalogue.schema.json`.
 
 ## Regeln
