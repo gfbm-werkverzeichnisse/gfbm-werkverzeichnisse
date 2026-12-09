@@ -13,8 +13,9 @@
       "pattern": "^terms:[A-Za-z0-9]+$"
     },
     "link": {
+      "description": "http(s), eine Domain, danach beliebig Pfad, Abfrage oder Anker. Ausgeschlossen ist nur, was in RDF kein gueltiger IRI waere.",
       "type": "string",
-      "pattern": "^https?://[^\\s/<>\"{}|\\\\^`\\[\\]]+/[^\\s<>\"{}|\\\\^`\\[\\]]+$"
+      "pattern": "^https?://[^\\s/?#<>\"{}|\\\\^`]+(?:[/?#][^\\s<>\"{}|\\\\^`]*)?$"
     },
     "isoDate": {
       "type": "string",
