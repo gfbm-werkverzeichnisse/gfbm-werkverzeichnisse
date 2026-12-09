@@ -33,14 +33,20 @@ NESTED_TYPES = {
     "key": "melod:Key",
     "meter": "melod:Meter",
     "incipit": "melod:MusicIncipit",
-    "dateCreated": "melod:ExactDate",
-    "birthDate": "melod:ExactDate",
-    "deathDate": "melod:ExactDate",
     "details": "melod:InstrumentationDetail",
 }
 PREFIXES = ("melod", "lrmoo", "cidoc", "mus", "schema", "owl", "rdf", "rdfs", "xsd")
 CONFORMS_TO = {"Work", "Expression", "Manifestation", "Institution", "Instrumentation"}
 DCT_CONFORMS = "http://purl.org/dc/terms/conformsTo"
+
+
+# Ein Tag oder ein Jahr ist melod:ExactDate, eine Spanne (notBefore/notAfter oder
+# startDate/endDate) melod:Date.
+DATE_FIELDS = ("dateCreated", "birthDate", "deathDate")
+
+
+def date_type(date):
+    return "melod:ExactDate" if "date" in date or "year" in date else "melod:Date"
 
 
 def add_nested_types(value):
@@ -49,6 +55,8 @@ def add_nested_types(value):
             if key in NESTED_TYPES:
                 for member in child if isinstance(child, list) else [child]:
                     member["@type"] = NESTED_TYPES[key]
+            elif key in DATE_FIELDS and isinstance(child, dict):
+                child["@type"] = date_type(child)
             add_nested_types(child)
     elif isinstance(value, list):
         for child in value:
@@ -130,6 +138,42 @@ def fields_to_notes(record, fields):
             record.setdefault("notes", []).append(note(label, text))
 
 
+def date_text(date):
+    """Ein Datum als Text, fuer Felder, die MeLODy nur als Anmerkung kennt."""
+    if isinstance(date, str):
+        return date
+    if date.get("description"):
+        return date["description"]
+    if date.get("date") or date.get("year"):
+        return date.get("date") or date["year"]
+    if date.get("notBefore"):
+        bounds = [f"nicht vor {date['notBefore']}"] + ([f"nicht nach {date['notAfter']}"] if date.get("notAfter") else [])
+        return ", ".join(bounds)
+    return " – ".join(filter(None, [date.get("startDate"), date.get("endDate")]))
+
+
+def is_manuscript(record):
+    return "terms:Manuscript" in record.get("classifications", [])
+
+
+def dating_to_event(record, items):
+    """Die Datierung einer Handschrift wird in MeLODy zum Ereignis "Entstehung" an ihrem
+    Exemplar (melod:hasHistoricEvent, im Editor "Historie"), denn eine Handschrift
+    erscheint nicht. Das geht nur mit einem maschinenlesbaren Datum und genau einem
+    Exemplar; sonst bleibt es eine Anmerkung an der Quelle."""
+    dating = record.get("dating")
+    own = items.get(record["@id"], [])
+    if not isinstance(dating, dict) or not is_manuscript(record) or len(own) != 1:
+        return
+    date = dict(record.pop("dating"))
+    date["@type"] = date_type(date)
+    own[0].setdefault("melod:hasHistoricEvent", []).append({
+        "@type": "melod:Event",
+        "rdfs:label": "Entstehung",
+        "melod:hasEventDate": date,
+    })
+
+
 def merge_publisher(record):
     publication = record.get("publication")
     if publication and publication.get("publisherName"):
@@ -175,8 +219,14 @@ def to_melody(catalog, collections):
     for name in ("works", "expressions"):
         for record in collections[name]:
             fields_to_notes(record, (("textSources", "Textprovenienz"),))
+    items = defaultdict(list)
+    for item in collections["items"]:
+        items[item["exemplifies"]].append(item)
     for record in collections["manifestations"]:
         flatten_contents(record, labels)
+        dating_to_event(record, items)
+        if record.get("dating"):
+            record["dating"] = date_text(record["dating"])
         fields_to_notes(record, (
             ("sourceType", "Quellenart"),
             ("partbooks", "Stimmbücher"),

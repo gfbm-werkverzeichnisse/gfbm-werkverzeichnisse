@@ -86,6 +86,9 @@
     "dateCreated": "schema:dateCreated",
     "placeCreated": { "@id": "schema:locationCreated", "@type": "@id" },
     "date": { "@id": "melod:isodate", "@type": "xsd:date" },
+    "year": { "@id": "melod:year", "@type": "xsd:gYear" },
+    "notBefore": { "@id": "melod:notBefore", "@type": "xsd:date" },
+    "notAfter": { "@id": "melod:notAfter", "@type": "xsd:date" },
     "description": "schema:description",
 
     "classifications": { "@id": "melod:hasClassification", "@type": "@id", "@container": "@set" },

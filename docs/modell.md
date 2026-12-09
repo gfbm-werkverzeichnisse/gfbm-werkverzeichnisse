@@ -2,7 +2,10 @@
 
 Das Modell folgt [MerMEId MeLODy](https://music-metadata-tools.github.io/MerMEId-Website/latest/):
 dieselben Entitäten und über `schema/context.jsonld` dieselben Begriffe. Geprüft
-gegen den Editor-Stand `a207350`, Version 0.9. Die Daten sind aber JSON-LD, das eine
+gegen die SHACL-Regeln des Editors im Stand `085785b` vom 9.12.2026 (Version 0.9),
+das Vokabular `melod-terms.ttl` und die Ontologie `lod.academy/melod/vocab/ontology`.
+Wo Ontologie und Regeln sich widersprechen, gelten die Regeln, denn nach ihnen nimmt der
+Editor Daten an. Die Daten sind aber JSON-LD, das eine
 Website direkt lesen kann.
 
 ## Entitäten
@@ -46,6 +49,28 @@ eines Orts erwartet es einen GeoNames-Link.
 **Stücke ohne Werk.** Ein Stück in `contents` ohne `embodies` ist keinem Werk zugeordnet,
 etwa bei einer offenen Zuschreibung. Es braucht dann `titleInSource`.
 
+**Daten** (`dateCreated`, `birthDate`, `deathDate`, `dating`) haben die Form von
+MeLODy: `description` ist die Angabe wie in der Literatur, dazu genau eine
+maschinenlesbare Form.
+
+| Form | Bedeutung | In MeLODy |
+| --- | --- | --- |
+| `date` | ein Tag, etwa `1560-03-12` | `melod:ExactDate` mit `melod:isodate` |
+| `year` | ein Jahr, vierstellig, etwa `1560` | `melod:ExactDate` mit `melod:year` |
+| `notBefore`, optional `notAfter` | irgendwann in dieser Spanne, etwa ein Monat oder „vor 1585“ | `melod:Date` |
+| `startDate`, optional `endDate` | eine Dauer | `melod:Date` |
+
+Ein Jahr steht als `year`, nicht als erfundener 1. Januar. `notAfter` braucht immer
+`notBefore`, so verlangen es die Regeln des Editors, obwohl die Ontologie es nicht
+verlangt; „vor 1585“ braucht also einen frühesten Zeitpunkt. Dazu optional `certainty`:
+`terms:HighCertainty`, `terms:MediumCertainty`, `terms:LowCertainty` oder
+`terms:UnknownCertainty`. Erscheinungsangaben (`publication`) folgen dagegen
+`schema:PublicationEvent`: Text in `label`, dazu `startDate` und `endDate`, ohne
+Sicherheit.
+
+**Mensurzeichen** (`meterSymbol`) sind `common` (C) oder `cut` (durchgestrichenes C),
+andere Werte nimmt der Editor nicht an.
+
 **Titel tragen ihre Sprache als Schlüssel,** etwa `{ "it": "Fiera stella" }`, ohne
 Text oder bekannte Sprache `{ "@none": "Sonate" }`.
 
@@ -62,7 +87,8 @@ Diese Felder kennt MeLODy nicht. Sie stehen im Namensraum `wv:`, dessen Adresse
 | `citations` an Werk und Expression | Verweis auf den Band samt Nummer, Seite und Abschnitt | `schema:citation` und eine Anmerkung „Fundstelle“ |
 | `genres` am Werk | Gattung als freier Text, das MeLODy-Vokabular kennt etwa keine Motette | Anmerkung „Gattung“ |
 | `textSources` an Werk und Expression | Herkunft des vertonten Texts, etwa eine Bibelstelle | Anmerkung „Textprovenienz“ |
-| `sourceType`, `partbooks`, `dating`, `literature` an der Manifestation | Art der Quelle, vorhandene Stimmbücher, Datierung einer Handschrift, Literatur als Text | je eine Anmerkung |
+| `sourceType`, `partbooks`, `literature` an der Manifestation | Art der Quelle, vorhandene Stimmbücher, Literatur als Text | je eine Anmerkung |
+| `dating` an der Manifestation | Datierung einer Handschrift als Datum wie oben (ältere Daten als Text) | Ereignis „Entstehung“ an ihrem Exemplar: `melod:hasHistoricEvent` mit `melod:hasEventDate`, im Editor „Historie“. Eine Handschrift erscheint nicht, `schema:publication` passt also nicht. Ohne genau ein Exemplar oder als blosser Text eine Anmerkung |
 | `publisherName` | Verlag als Text, `schema:publishedBy` erlaubt nur Personen | Text im Label der Veröffentlichung |
 | `composer`, `catalogueAbbreviation` am Katalog | Angaben zum Verzeichnis | entfallen |
 

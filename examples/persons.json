@@ -10,8 +10,8 @@
         "Anna Mustermann"
       ],
       "birthDate": {
-        "date": "1570-01-01",
-        "description": "um 1570"
+        "description": "um 1570",
+        "year": "1570"
       },
       "birthPlace": "places:musterstadt",
       "occupations": [

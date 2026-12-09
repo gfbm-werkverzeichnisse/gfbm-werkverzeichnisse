@@ -121,20 +121,66 @@
       }
     },
     "date": {
-      "description": "date ist das maschinenlesbare Datum, description die Angabe wie in der Literatur.",
+      "description": "Datum wie in MeLODy. description ist die Angabe wie in der Literatur. Maschinenlesbar genau eine Form: date (Tag) oder year (Jahr) ergeben melod:ExactDate; notBefore mit optional notAfter (irgendwann dazwischen) oder startDate mit optional endDate (Dauer) ergeben melod:Date.",
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "description": {
+          "type": "string"
+        },
         "date": {
           "$ref": "#/$defs/isoDate"
         },
-        "description": {
-          "type": "string"
+        "year": {
+          "type": "string",
+          "pattern": "^[0-9]{4}$"
+        },
+        "notBefore": {
+          "$ref": "#/$defs/isoDate"
+        },
+        "notAfter": {
+          "$ref": "#/$defs/isoDate"
+        },
+        "startDate": {
+          "$ref": "#/$defs/isoDate"
+        },
+        "endDate": {
+          "$ref": "#/$defs/isoDate"
         },
         "certainty": {
           "$ref": "#/$defs/term"
         }
-      }
+      },
+      "dependentRequired": {
+        "notAfter": [
+          "notBefore"
+        ],
+        "endDate": [
+          "startDate"
+        ]
+      },
+      "oneOf": [
+        {
+          "required": [
+            "date"
+          ]
+        },
+        {
+          "required": [
+            "year"
+          ]
+        },
+        {
+          "required": [
+            "notBefore"
+          ]
+        },
+        {
+          "required": [
+            "startDate"
+          ]
+        }
+      ]
     },
     "publication": {
       "type": "object",
@@ -391,7 +437,11 @@
               "type": "integer"
             },
             "meterSymbol": {
-              "type": "string"
+              "description": "Mensurzeichen wie in MeLODy: common (C) oder cut (durchgestrichenes C).",
+              "enum": [
+                "common",
+                "cut"
+              ]
             },
             "description": {
               "type": "string"
@@ -538,8 +588,15 @@
           "description": "Vorhandene Stimmbuecher, etwa Cantus; Tenor; Bassus."
         },
         "dating": {
-          "type": "string",
-          "description": "Datierung einer Handschrift wie in der Literatur, etwa um 1585. Drucke tragen ihr Datum in publication."
+          "description": "Datierung einer Handschrift als Datum wie in MeLODy. Text allein ist die aeltere Form und bleibt gueltig. Drucke tragen ihr Datum in publication.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "string"
+            }
+          ]
         },
         "literature": {
           "type": "array",

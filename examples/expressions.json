@@ -22,8 +22,8 @@
         }
       },
       "dateCreated": {
-        "date": "1601-01-01",
         "description": "um 1601",
+        "year": "1601",
         "certainty": "terms:MediumCertainty"
       },
       "placeCreated": "places:musterstadt"

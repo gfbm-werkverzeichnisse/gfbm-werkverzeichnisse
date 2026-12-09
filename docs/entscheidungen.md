@@ -115,7 +115,12 @@ der Ableitung ist nicht vorgesehen, bis ein echter Fall sie verlangt.
 ## 8. Datierung an der Handschrift
 
 **Entscheidung.** `dating` steht an der Manifestation, nicht am Stück in `contents`. Es
-ist Text wie in der Literatur. Drucke tragen ihr Datum weiter in `publication`.
+ist ein Datum in der Form von MeLODy (siehe `docs/modell.md`): Text wie in der Literatur
+und ein maschinenlesbares Datum. Ältere Daten, die nur Text sind, bleiben gültig. Drucke
+tragen ihr Datum weiter in `publication`. MeLODy datiert eine Handschrift über ihr
+Exemplar, als Ereignis in dessen Historie (`melod:hasHistoricEvent`); der Export bildet
+`dating` darauf ab. Die Redaktion pflegt es trotzdem an der Quelle, weil Quelle und
+Exemplar bei einer Handschrift dasselbe Stück sind und die Datierung die Quelle beschreibt.
 
 **Anlass.** Die Lasso-Tabelle hat eine Zeile je Stück und wiederholt dort die Datierung
 der Handschrift. Der erste Härtetest übernahm sie je Stück, und die Oberfläche zeigte
