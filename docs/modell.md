@@ -50,8 +50,9 @@ eines Orts erwartet es einen GeoNames-Link.
 etwa bei einer offenen Zuschreibung. Es braucht dann `titleInSource`.
 
 **Daten** (`dateCreated`, `birthDate`, `deathDate`, `dating`) haben die Form von
-MeLODy: `description` ist die Angabe wie in der Literatur, dazu genau eine
-maschinenlesbare Form.
+MeLODy: genau eine maschinenlesbare Form, dazu `description` als Text. Den Text bildet
+der Baukasten aus dem Datum, etwa „12. März 1560“; ältere, von Hand eingegebene Texte
+bleiben stehen, bis jemand das Datum ändert.
 
 | Form | Bedeutung | In MeLODy |
 | --- | --- | --- |
@@ -72,7 +73,9 @@ Sicherheit.
 andere Werte nimmt der Editor nicht an.
 
 **Titel tragen ihre Sprache als Schlüssel,** etwa `{ "it": "Fiera stella" }`, ohne
-Text oder bekannte Sprache `{ "@none": "Sonate" }`.
+Text oder bekannte Sprache `{ "@none": "Sonate" }`. Der Baukasten bietet alle Kürzel an,
+die MeLODy für Titel von Werk und Fassung zulässt (`sh:languageIn`, 148 Sprachen), dazu
+„keine Angabe“.
 
 **`notes[].html`** ist HTML, `&` und `<` sind also als Entität zu schreiben.
 

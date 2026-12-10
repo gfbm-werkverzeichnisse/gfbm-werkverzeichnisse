@@ -56,7 +56,6 @@
 
     "sameAs": { "@id": "owl:sameAs", "@type": "@id", "@container": "@set" },
 
-    "status": "schema:creativeWorkStatus",
     "genres": { "@id": "wv:genre", "@container": "@set" },
     "textSources": { "@id": "wv:textSource", "@container": "@set" },
     "realisedIn": { "@id": "lrmoo:R3_is_realised_in", "@type": "@id", "@container": "@set" },

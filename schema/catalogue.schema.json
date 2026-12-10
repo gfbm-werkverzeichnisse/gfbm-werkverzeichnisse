@@ -122,7 +122,7 @@
       }
     },
     "date": {
-      "description": "Datum wie in MeLODy. description ist die Angabe wie in der Literatur. Maschinenlesbar genau eine Form: date (Tag) oder year (Jahr) ergeben melod:ExactDate; notBefore mit optional notAfter (irgendwann dazwischen) oder startDate mit optional endDate (Dauer) ergeben melod:Date.",
+      "description": "Datum wie in MeLODy. description ist der Text, im Baukasten aus dem Datum gebildet. Maschinenlesbar genau eine Form: date (Tag) oder year (Jahr) ergeben melod:ExactDate; notBefore mit optional notAfter (irgendwann dazwischen) oder startDate mit optional endDate (Dauer) ergeben melod:Date.",
       "type": "object",
       "additionalProperties": false,
       "properties": {
@@ -314,9 +314,6 @@
           "items": {
             "$ref": "#/$defs/contributor"
           }
-        },
-        "status": {
-          "type": "string"
         },
         "genres": {
           "type": "array",

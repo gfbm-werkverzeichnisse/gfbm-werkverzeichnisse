@@ -137,3 +137,20 @@ D-Rp Pr-M Lasso III/24, D-Po Lasso 5 und A-Wn Mus.Hs.19428.
 Text ausdrücken. Die 4 Handschriften mit mehreren Werten sind fachlich nicht geklärt. Die
 Konvertierung behält ihre Werte als Text, etwa „um 1585; um 1590“, und meldet sie in
 `luecken.json`. In den beiden Testauszügen kommen sie nicht vor.
+
+## 9. Datumstext wird gebildet, nicht eingegeben
+
+**Entscheidung.** Der Text eines Datums (`description`, bei Erscheinungsangaben `label`)
+wird im Baukasten nicht mehr eingegeben, auch nicht beim Import. Der Baukasten bildet ihn
+aus dem Datum, etwa „12. März 1560“, „1560–1565“ oder „nicht vor 1571“.
+
+**Alternative.** Ein freies Feld „Wie in der Literatur“ für Angaben wie „um 1601“.
+
+**Begründung.** In MeLODy ist der Text optional (`schema:description` ohne `sh:minCount`).
+In den Lasso-Daten hat von 477 datierten Drucken nur einer einen eigenen Text („ca. 1558“).
+Ein freier Text neben dem Datum kann ihm widersprechen, und die Bezeichnung „Wie in der
+Literatur“ wurde als Zitierpflicht missverstanden.
+
+**Preis.** Zusätze wie „um“ oder „ca.“ gehen als Text nicht mehr ein; Unsicherheit steht
+in der Sicherheit oder in einem Zeitraum. Vorhandene Texte bleiben, bis jemand das Datum
+ändert. Daten, die in keine Form passen, bleiben „Eigene Angabe“ mit freiem Text.
