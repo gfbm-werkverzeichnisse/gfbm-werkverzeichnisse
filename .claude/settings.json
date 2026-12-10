@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python scripts/validate.py)",
+      "Bash(python scripts/validate.py *)",
+      "Bash(python scripts/export_melody.py *)",
+      "Bash(python examples/lasso_konvertieren.py *)",
+      "Bash(tasklist)",
+      "Bash(tasklist *)"
+    ]
+  }
+}
